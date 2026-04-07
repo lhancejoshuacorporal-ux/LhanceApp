@@ -1,0 +1,15 @@
+node_modules/
+.env
+dist/
+build/
+*.log
+.DS_Store
+.vscode/
+
+# Client specific
+client/node_modules/
+client/dist/
+
+# Server specific
+server/node_modules/
+server/.env

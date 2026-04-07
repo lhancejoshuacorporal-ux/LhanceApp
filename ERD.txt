@@ -1,0 +1,55 @@
+erDiagram
+
+    STUDENT {
+        int student_id PK
+        string first_name
+        string last_name
+        string middle_name
+        date date_of_birth
+        string gender
+        string address
+        string contact_number
+        string email
+        int course_id FK
+    }
+
+    COURSE {
+        int course_id PK
+        string course_name
+        int department_id FK
+    }
+
+    DEPARTMENT {
+        int department_id PK
+        string department_name
+    }
+
+    ID_CARD {
+        int id_card_id PK
+        string id_number
+        date date_issued
+        date expiration_date
+        string status
+        int student_id FK
+        int admin_id FK
+    }
+
+    PHOTO {
+        int photo_id PK
+        string image_path
+        date date_uploaded
+        int student_id FK
+    }
+
+    ADMIN {
+        int admin_id PK
+        string name
+        string username
+        string password
+    }
+
+    DEPARTMENT ||--o{ COURSE : has
+    COURSE ||--o{ STUDENT : includes
+    STUDENT ||--|| ID_CARD : assigned
+    STUDENT ||--o{ PHOTO : has
+    ADMIN ||--o{ ID_CARD : generates
